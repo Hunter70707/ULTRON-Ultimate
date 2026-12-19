@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ULTRON — Think • Command • Achieve</title><link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+:root{--obsidian:#030712;--navy:#061329;--deep:#071B35;--metal:#0B2443;--blue:#087CFF;--cyan:#00DFFF;--holo:#21A8FF;--ice:#A8E8FF;--purple:#783EFF;--violet:#A34FFF;--deeppurple:#3E1C79;--silver:#BFCBDA;--titanium:#8998AC;--white:#EAF3FF;--gold:#E7B64E;--amber:#FFCC69;--ok:#00E69A;--warn:#FFB547;--err:#FF5268;--info:#35A8FF;--panel:rgba(8,32,66,.88);--panel2:rgba(13,48,92,.82);--line:rgba(0,223,255,.55);--line2:rgba(33,168,255,.34);--radius:14px;--pad:16px}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:linear-gradient(rgba(3,10,28,.78),rgba(3,10,28,.86)),url('assets/bg.jpg') center/cover fixed,radial-gradient(1100px 600px at 70% -10%,rgba(8,124,255,.4),transparent 60%),linear-gradient(180deg,var(--navy),var(--obsidian));color:var(--white);font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:14px;overflow:hidden}
+body.compact{--pad:10px;font-size:13px}body.lowfx *{animation:none!important;transition:none!important;box-shadow:none!important}
+h1,h2,h3{font-family:"Space Grotesk",Inter,"Segoe UI",sans-serif;margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(33,168,255,.4);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+#app{display:grid;grid-template-rows:58px 1fr 30px;height:100vh}
+/* header */
+header{display:flex;align-items:center;gap:14px;padding:0 14px;background:linear-gradient(90deg,rgba(4,16,40,.96),rgba(8,34,72,.94));box-shadow:0 2px 24px rgba(0,160,255,.25);border-bottom:1px solid var(--line);z-index:30}
+.logo{display:flex;align-items:center;gap:10px;min-width:210px}.emblem{width:36px;height:36px;border:1.5px solid var(--cyan);border-radius:9px;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:800;font-size:20px;color:var(--ice);background:linear-gradient(145deg,rgba(8,124,255,.45),rgba(120,62,255,.35));box-shadow:0 0 18px rgba(0,223,255,.45)}
+.logo b{letter-spacing:3px;font-size:19px}.logo small{display:block;letter-spacing:1.6px;color:var(--ice);font-size:9px}
+.searchbar{flex:1;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px;background:rgba(7,27,53,.85);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.searchbar input{flex:1;background:none;border:0;outline:0;color:var(--white)}.searchbar input::placeholder{color:var(--titanium)}
+kbd{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--ice)}
+.hbtn{background:rgba(11,36,67,.7);border:1px solid var(--line2);border-radius:9px;width:36px;height:36px;display:grid;place-items:center;color:var(--ice);position:relative}.hbtn:hover{border-color:var(--cyan)}
+.dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--err);box-shadow:0 0 8px var(--err)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--ice);background:rgba(7,27,53,.7);white-space:nowrap}
+.pill .on{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.avatar{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--cyan);display:grid;place-items:center;background:linear-gradient(145deg,var(--metal),var(--deeppurple));font-weight:700}
+/* layout */
+#shell{display:grid;grid-template-columns:252px 1fr;min-height:0}body.collapsed #shell{grid-template-columns:64px 1fr}
+aside{background:linear-gradient(180deg,rgba(4,18,44,.96),rgba(7,30,66,.94));box-shadow:inset -1px 0 0 rgba(0,223,255,.25);border-right:1px solid var(--line2);overflow-y:auto;padding:10px 8px}
+.navsearch{width:100%;background:rgba(7,27,53,.85);border:1px solid var(--line2);border-radius:9px;padding:7px 10px;margin-bottom:8px;color:var(--white)}
+body.collapsed .navsearch,body.collapsed .navlabel,body.collapsed .navitem span,body.collapsed .logo small{display:none}
+.navlabel{font-size:10px;letter-spacing:2px;color:var(--titanium);margin:14px 8px 5px;font-family:Rajdhani,Inter,sans-serif}
+.navitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:9px;padding:7px 9px;color:var(--silver);font-size:13px}
+.navitem:hover{background:rgba(8,124,255,.14);color:var(--white)}.navitem.active{background:linear-gradient(90deg,rgba(8,124,255,.5),rgba(0,223,255,.12));border-color:var(--line);color:#fff;box-shadow:inset 3px 0 0 var(--cyan)}
+.navitem svg{flex:none}
+main{overflow-y:auto;padding:18px;position:relative}
+footer{display:flex;align-items:center;gap:16px;padding:0 14px;font-size:11.5px;color:var(--silver);background:linear-gradient(90deg,rgba(4,16,40,.97),rgba(10,38,80,.95));border-top:1px solid var(--line2);overflow:hidden;white-space:nowrap}
+footer b{color:var(--ice);font-weight:600}.spacer{flex:1}
+/* components */
+.panel{background:linear-gradient(160deg,rgba(16,58,110,.88),rgba(7,28,60,.9));border:1px solid var(--line2);border-radius:var(--radius);padding:var(--pad);position:relative;box-shadow:0 0 0 1px rgba(0,223,255,.06),0 10px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(168,232,255,.16)}
+.panel:hover{border-color:rgba(0,223,255,.4)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+@media(max-width:1200px){.g6{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.g2,.g3,.g4,.g6{grid-template-columns:1fr}#shell{grid-template-columns:64px 1fr}.logo{min-width:0}.logo small{display:none}}
+.btn{background:linear-gradient(90deg,var(--blue),#0aa2ff);border:1px solid var(--cyan);color:#fff;border-radius:10px;padding:8px 16px;font-weight:600;box-shadow:0 0 14px rgba(8,124,255,.4)}
+.btn:hover{filter:brightness(1.15)}.btn.ghost{background:rgba(11,36,67,.7);border-color:var(--line);color:var(--ice);box-shadow:none}
+.btn.purple{background:linear-gradient(90deg,var(--purple),var(--violet));border-color:var(--violet)}
+.btn.gold{background:linear-gradient(90deg,#b9822e,var(--gold));border-color:var(--amber);color:#231600}
+.btn.danger{background:linear-gradient(90deg,#a1122a,var(--err));border-color:var(--err)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:1px;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--ice);background:rgba(8,124,255,.14);text-transform:uppercase}
+.badge.proto{color:var(--amber);border-color:rgba(231,182,78,.55);background:rgba(231,182,78,.1)}
+.badge.ok{color:var(--ok);border-color:rgba(0,230,154,.5);background:rgba(0,230,154,.08)}
+.badge.warn{color:var(--warn);border-color:rgba(255,181,71,.55);background:rgba(255,181,71,.08)}
+.badge.err{color:var(--err);border-color:rgba(255,82,104,.55);background:rgba(255,82,104,.08)}
+.badge.purple{color:#d3b3ff;border-color:rgba(163,79,255,.55);background:rgba(120,62,255,.14)}
+.muted{color:var(--titanium)}.small{font-size:12px}.mono{font-family:"JetBrains Mono",Consolas,monospace}
+.pagehead{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin-bottom:16px}
+.pagehead h1{font-size:27px;letter-spacing:.4px}.pagehead .sub{color:var(--silver);margin-top:4px;max-width:760px;line-height:1.5}
+.crumb{font-size:11px;letter-spacing:1.6px;color:var(--cyan);text-transform:uppercase;margin-bottom:5px;font-family:Rajdhani,Inter,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tab{background:rgba(11,36,67,.65);border:1px solid var(--line2);color:var(--silver);border-radius:999px;padding:6px 13px;font-size:12.5px}
+.tab.active{background:linear-gradient(90deg,rgba(8,124,255,.55),rgba(0,223,255,.18));color:#fff;border-color:var(--cyan)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--titanium);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line2);color:var(--silver)}tr:hover td{color:var(--white);background:rgba(8,124,255,.06)}
+.field{margin-bottom:13px}.field label{display:block;font-size:12px;color:var(--ice);margin-bottom:5px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;background:rgba(3,7,18,.65);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;color:var(--white)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);outline:none}
+.switch{position:relative;width:46px;height:25px;flex:none}.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;background:rgba(137,152,172,.35);border-radius:999px;border:1px solid var(--line2);transition:.2s}
+.switch i:after{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:var(--silver);transition:.2s}
+.switch input:checked+i{background:linear-gradient(90deg,var(--blue),var(--cyan))}.switch input:checked+i:after{left:23px;background:#fff}
+.row{display:flex;align-items:center;gap:10px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.metric{font-family:"Space Grotesk";font-size:30px;font-weight:700;color:#fff}.metric small{font-size:13px;color:var(--titanium)}
+.bar{height:8px;border-radius:99px;background:rgba(137,152,172,.22);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.bar.purple i{background:linear-gradient(90deg,var(--purple),var(--violet))}.bar.gold i{background:linear-gradient(90deg,var(--gold),var(--amber))}
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:18px;display:grid;gap:14px}
+.timeline>div{position:relative}.timeline>div:before{content:"";position:absolute;left:-24px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.empty{text-align:center;padding:44px 20px;color:var(--titanium)}.empty h3{color:var(--ice);margin-bottom:6px}
+.skel{height:14px;border-radius:7px;background:linear-gradient(90deg,rgba(33,168,255,.12),rgba(0,223,255,.3),rgba(33,168,255,.12));background-size:200% 100%;animation:shim 1.3s infinite;margin:10px 0}
+@keyframes shim{to{background-position:-200% 0}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.wave{display:flex;align-items:center;gap:3px;height:42px}.wave i{width:4px;height:38px;border-radius:3px;background:linear-gradient(180deg,var(--cyan),var(--blue));animation:wave 1s ease-in-out infinite;transform-origin:center}
+.cardlink{text-align:left;width:100%;color:inherit}.cardlink h3{font-size:15px;margin:8px 0 4px}
+.iconbox{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);background:linear-gradient(145deg,rgba(8,124,255,.35),rgba(120,62,255,.22));color:var(--ice)}
+/* home hero */
+.hero{display:grid;grid-template-columns:minmax(300px,44%) 1fr;overflow:hidden;padding:0;min-height:430px}
+.heroimg{position:relative;min-height:340px}.heroimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.heroimg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(6,19,41,.96)),linear-gradient(0deg,rgba(6,19,41,.85),transparent 45%)}
+.herobody{padding:34px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:radial-gradient(520px 300px at 80% 0%,rgba(120,62,255,.22),transparent 65%)}
+.herobody h1{font-size:44px;line-height:1.08}.herobody h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--holo),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.command{display:flex;gap:8px;align-items:center;background:rgba(3,7,18,.7);border:1.5px solid var(--cyan);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 0 22px rgba(0,223,255,.35)}
+.command input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:15px}.command input::placeholder{color:var(--titanium)}
+.round{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(8,124,255,.25);color:var(--ice);display:grid;place-items:center;flex:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:rgba(11,36,67,.75);border:1px solid var(--line2);color:var(--ice);border-radius:999px;padding:6px 13px;font-size:12.5px}.chip:hover{border-color:var(--cyan);color:#fff}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.heroimg{min-height:260px}.herobody h1{font-size:32px}}
+/* modal / palette / float / toast */
+.overlay{position:fixed;inset:0;background:rgba(1,4,12,.72);backdrop-filter:blur(4px);z-index:60;display:grid;place-items:start center;padding-top:9vh}
+.modal{width:min(680px,92vw);max-height:78vh;overflow:auto;background:linear-gradient(165deg,#0a2145,#050f24);border:1.5px solid var(--cyan);border-radius:18px;padding:22px;box-shadow:0 0 44px rgba(0,223,255,.35)}
+.paletteitem{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:10px 12px;color:var(--silver)}
+.paletteitem:hover,.paletteitem.sel{background:rgba(8,124,255,.22);color:#fff}
+#float{position:fixed;right:20px;bottom:46px;width:300px;z-index:50;background:linear-gradient(165deg,rgba(11,36,67,.96),rgba(20,8,52,.96));border:1.5px solid var(--violet);border-radius:20px;padding:18px;text-align:center;box-shadow:0 0 36px rgba(120,62,255,.5)}
+#float .mic{width:86px;height:86px;margin:6px auto;border-radius:50%;border:2px solid var(--cyan);display:grid;place-items:center;color:var(--ice);background:radial-gradient(circle,rgba(0,223,255,.3),transparent 70%);animation:pulse 1.8s infinite}
+#toasts{position:fixed;right:20px;top:70px;z-index:80;display:grid;gap:9px}
+.toast{background:linear-gradient(160deg,#0a2145,#050f24);border:1px solid var(--cyan);border-radius:12px;padding:12px 16px;max-width:360px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.chatlog{display:grid;gap:12px;margin-bottom:14px}.msg{max-width:78%;padding:12px 15px;border-radius:16px;line-height:1.55;white-space:pre-wrap}
+.msg.user{justify-self:end;background:linear-gradient(120deg,var(--blue),#0aa2ff);border-bottom-right-radius:4px}
+.msg.ai{justify-self:start;background:rgba(11,36,67,.85);border:1px solid var(--line2);border-bottom-left-radius:4px}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:980px){.kanban{grid-template-columns:repeat(2,1fr)}}
+.kcol{background:rgba(3,7,18,.5);border:1px solid var(--line2);border-radius:12px;padding:11px;display:grid;gap:9px;align-content:start}
+.kcard{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:10px;padding:11px}
+.nodes{position:relative;min-height:340px;background:radial-gradient(circle,rgba(33,168,255,.16) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.node{position:absolute;width:168px;padding:11px;border-radius:12px;border:1.5px solid var(--cyan);background:linear-gradient(160deg,rgba(11,36,67,.97),rgba(6,19,41,.97));box-shadow:0 0 18px rgba(0,223,255,.25)}
+.node.purple{border-color:var(--violet)}.node.gold{border-color:var(--gold)}
+pre.code{background:#02060f;border:1px solid var(--line2);border-radius:12px;padding:15px;overflow:auto;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;line-height:1.65;color:#bfe9ff}
+.swatch{height:64px;border-radius:11px;border:1px solid var(--line2)}
+.invitem{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:rgba(11,36,67,.55);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;color:var(--silver)}
+.invitem:hover{border-color:var(--cyan);color:#fff}
+</style></head>
+<body>
+<div id="app">
+<header>
+ <div class="logo"><img src="assets/icon.png" alt="ULTRON icon" style="width:40px;height:40px;border-radius:10px;box-shadow:0 0 16px rgba(0,160,255,.65)"><div><b>ULTRON</b><small>THINK • COMMAND • ACHIEVE</small></div></div>
+ <div class="searchbar"><span aria-hidden="true">⌕</span><input id="globalsearch" placeholder="Search anything…  (Ctrl + K)" aria-label="Global search"><kbd>Ctrl K</kbd></div>
+ <span class="pill" title="Honest state: no cloud backend is connected in this prototype"><span class="on"></span>Cloud: Not configured</span>
+ <button class="hbtn" id="bell" aria-label="Notifications">🔔<span class="dot"></span></button>
+ <button class="hbtn" id="floatbtn" aria-label="Floating assistant">◉</button>
+ <div class="avatar" title="Hussan">H</div>
+</header>
+<div id="shell">
+<aside id="sidebar" aria-label="Main navigation"></aside>
+<main id="main" tabindex="-1"></main>
+</div>
+<footer>
+ <span><b>ULTRON</b> • Think • Command • Achieve</span>
+ <span>Mode: <b>Interactive Prototype</b></span><span>Model: <b>None selected</b></span>
+ <span>Free-only: <b style="color:var(--ok)">Enforced</b></span><span>Agents running: <b>0</b></span>
+ <span>Approvals: <b>0 pending</b></span><span class="spacer"></span><span id="clock"></span><span>v2.1 Ultimate — New Build</span>
+</footer>
+</div>
+<div id="modalroot"></div><div id="floatroot"></div><div id="toasts" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let SCREENS=[];
+const NAV=[
+["MAIN",[["Home",2,"⌂"],["AI Chat",3,"◍"],["Voice Assistant",4,"🎙"],["Supreme Command Center",5,"⬢"],["Mission Control",6,"◎"]]],
+["INTELLIGENCE",[["Supreme Intelligence",10,"✦"],["AI Agents",21,"⬡"],["Agent Teams",34,"⬢"],["Agent Council",37,"◈"],["Agent Marketplace",41,"▦"],["Agent Universe",40,"✧"],["Model Center",53,"⬣"],["Digital Twin",65,"◐"],["Knowledge Brain",77,"⬟"],["Research Studio",83,"⌕"]]],
+["COMPUTER",[["Computer Control",93,"▣"],["ULTRON Browser",106,"◎"],["File Manager",114,"▤"],["Developer Studio",121,"</>"],["System Intelligence",245,"▥"]]],
+["AUTOMATION",[["Workflow Builder",139,"⑂"],["Automation Center",144,"⚙"],["Integrations",156,"⇄"],["Schedules",146,"◷"],["Project Autopilot",151,"➤"]]],
+["PRODUCTIVITY",[["Projects & Tasks",171,"☑"],["Calendar",175,"▦"],["Notes & Documents",176,"✎"],["Communication Hub",178,"✉"],["Learning Academy",181,"🎓"]]],
+["CREATIVE & BUSINESS",[["Creative Studio",185,"✦"],["Content Studio",191,"▶"],["Business Intelligence",195,"↗"],["Data Intelligence",199,"▥"]]],
+["MANAGEMENT",[["Memory Center",204,"⬟"],["Task History",212,"◷"],["Notifications",215,"🔔"],["Analytics",217,"↗"],["Team Workspace",221,"👥"]]],
+["SECURITY & SYSTEM",[["Security Center",226,"🛡"],["Guardian Intelligence",239,"◉"],["API & Free Usage",62,"⬣"],["Backup & Recovery",262,"⟲"],["Simulation Lab",259,"⬡"],["Diagnostics",254,"✚"],["Settings",267,"⚙"]]],
+["ULTIMATE",[["All 338 Screens","inventory","▦"],["Design System","design","✦"],["Agent Categories","agents","⬢"],["Stitch Batches","batches","▤"]]],
+];
+function toast(t,m){const d=document.createElement('div');d.className='toast';d.innerHTML=`<b>${esc(t)}</b><div class="small muted">${esc(m||'')}</div>`;$('#toasts').append(d);setTimeout(()=>d.remove(),4200)}
+function go(id){location.hash = typeof id==='number' ? '#/screen/'+id : '#/'+id}
+function badges(s){const backend=['C','D','G','K','N','O'].includes(s.group);return `<span class="badge proto">Prototype</span> ${backend?'<span class="badge warn">Backend not connected</span>':'<span class="badge purple">Interactive UI</span>'} <span class="badge ok">Free-only</span>`}
+function renderSidebar(filter=''){
+ const f=filter.toLowerCase();let h=`<input class="navsearch" id="navsearch" placeholder="Search navigation…" value="${esc(filter)}" aria-label="Search navigation">`;
+ for(const [label,items] of NAV){const vis=items.filter(i=>!f||i[0].toLowerCase().includes(f));if(!vis.length)continue;
+  h+=`<div class="navlabel">${label}</div>`+vis.map(([name,id,icon])=>`<button class="navitem" data-go="${id}"><span aria-hidden="true" style="width:18px;text-align:center">${icon}</span><span>${name}</span></button>`).join('')}
+ h+=`<button class="navitem" id="collapse" style="margin-top:16px"><span style="width:18px;text-align:center">⇤</span><span>Collapse Sidebar</span></button>`;
+ $('#sidebar').innerHTML=h;
+ $$('#sidebar [data-go]').forEach(b=>b.onclick=()=>{const v=b.dataset.go;go(/^\d+$/.test(v)?+v:v)});
+ const ns=$('#navsearch');if(ns)ns.oninput=e=>{renderSidebar(e.target.value);const n=$('#navsearch');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+ $('#collapse').onclick=()=>document.body.classList.toggle('collapsed');
+ markActive();
+}
+function markActive(){const cur=location.hash.replace('#/screen/','').replace('#/','');
+ $$('#sidebar [data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===cur))}
+function wave(n=26){return `<div class="wave" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="animation-delay:${(i%9)*0.09}s;height:${14+((i*13)%26)}px"></i>`).join('')}</div>`}
+function quickActions(){const q=[["AI Chat",3,"◍","Talk with ULTRON"],["Voice Assistant",4,"🎙","Hey ULTRON"],["Create Agent",22,"⬡","Agent Factory"],["Agent Marketplace",41,"▦","Inspect & install"],["Start Mission",150,"➤","Mission Planner"],["Computer Control",93,"▣","Control your PC"],["Browser",106,"◎","Browse smarter"],["Research",83,"⌕","Explore & learn"],["Developer Studio",121,"</>","Code & build"],["Workflow Builder",139,"⑂","Automate tasks"],["Knowledge Search",81,"⬟","Semantic search"],["System Monitor",245,"▥","Live status"]];
+ return `<div class="grid g6">${q.map(([n,id,i,s])=>`<button class="panel cardlink" onclick="go(${id})"><div class="iconbox">${i}</div><h3>${n}</h3><div class="small muted">${s}</div></button>`).join('')}</div>`}
+function homeHTML(){
+ return `
+ <section class="panel hero">
+  <div class="heroimg"><img src="assets/hero.jpg" alt="ULTRON robot holding a holographic Earth"></div>
+  <div class="herobody">
+   <div class="row"><span class="badge proto">Interactive Prototype v2.1 — New Build</span><span class="badge ok">Free-only policy</span><span class="badge warn">Cloud not configured</span></div>
+   <h1>Hello, I'm <span class="grad">ULTRON</span></h1>
+   <div style="font-size:19px;color:var(--silver)">Your Intelligent Digital Assistant<br><span class="muted">What shall we achieve today?</span></div>
+   ${wave(34)}
+   <form class="command" id="cmdform"><button type="button" class="round" id="cmdmic" aria-label="Voice input">🎙</button>
+    <input id="cmdinput" placeholder="What would you like to do today?  Try: open agent marketplace" aria-label="Command">
+    <button class="round" aria-label="Send command" style="background:linear-gradient(90deg,var(--blue),var(--cyan));color:#fff">➤</button></form>
+   <div class="chips">${[["Open VS Code",121],["Research AI",83],["Create Project",171],["System Info",245],["All 338 Screens","inventory"]].map(([n,id])=>`<button class="chip" onclick="go(${typeof id==='number'?id:`'${id}'`})">${n}</button>`).join('')}</div>
+   <div class="small muted">Honest state: this build is the complete UI prototype. No AI model, cloud backend or PC-control bridge is connected yet — nothing here pretends otherwise.</div>
+  </div>
+ </section>
+ <div class="between" style="margin:20px 0 12px"><h2>⚡ Quick Actions</h2><button class="btn ghost" onclick="go('inventory')">View all 338 screens →</button></div>
+ ${quickActions()}
+ <div class="grid g3" style="margin-top:14px">
+  <section class="panel"><div class="between"><h3>System Status</h3><span class="badge warn">Sample — not live</span></div>
+   ${[["CPU",68,""],["RAM",72,"purple"],["GPU",45,"gold"]].map(([n,v,c])=>`<div class="between" style="margin-top:14px"><span class="muted">${n}</span><b>${v}${n==='GPU'?'°C':'%'}</b></div><div class="bar ${c}"><i style="width:${v}%"></i></div>`).join('')}
+   <p class="small muted">Real readings need the Windows bridge (Screen 255). Values above are labelled sample content from the reference design.</p>
+   <button class="btn ghost" onclick="go(245)">Open System Intelligence</button></section>
+  <section class="panel"><div class="between"><h3>Free AI Usage</h3><span class="badge ok">FREE_ONLY_POLICY</span></div>
+   <div class="metric" style="margin-top:10px">0 <small>requests today</small></div>
+   <p class="small muted">Provider: <b style="color:var(--ice)">OpenRouter — not configured</b><br>Paid models, paid APIs and paid fallback are blocked by policy. Free quotas are limited, never unlimited.</p>
+   <div class="row"><button class="btn" onclick="go(53)">Model Center</button><button class="btn ghost" onclick="go(64)">Free-Only Policy</button></div></section>
+  <section class="panel"><div class="between"><h3>Security Status</h3><span class="badge purple">Guardian</span></div>
+   <div class="metric" style="margin-top:10px">— <small>no scan run</small></div>
+   <p class="small muted">No fake “all secure” claim. Guardian Intelligence, audit logs, approvals and emergency lockdown are designed and ready to wire.</p>
+   <div class="row"><button class="btn purple" onclick="go(239)">Guardian</button><button class="btn ghost" onclick="go(226)">Security Center</button></div></section>
+ </div>
+ <div class="grid g3" style="margin-top:14px">
+  <section class="panel"><div class="between"><h3>◷ Recent Activity</h3><button class="chip" onclick="go(212)">View All →</button></div>
+   <div id="activity" style="margin-top:10px;display:grid;gap:9px"></div></section>
+  <section class="panel"><div class="between"><h3>⬢ AI Agents</h3><button class="chip" onclick="go(21)">Manage →</button></div>
+   <div class="grid g2" style="margin-top:12px">${[["Research","Ready","var(--cyan)"],["Coding","Ready","var(--violet)"],["Automation","Planned","var(--gold)"],["Security","Planned","var(--ok)"]].map(([n,s,c])=>`<button class="panel cardlink" style="padding:13px" onclick="go(41)"><div class="iconbox" style="color:${c}">⬢</div><h3>${n}</h3><span class="small" style="color:${c}">${s}</span></button>`).join('')}</div></section>
+  <section class="panel"><div class="between"><h3>☑ Upcoming Tasks</h3><button class="chip" onclick="go(171)">View All →</button></div>
+   <div style="margin-top:12px;display:grid;gap:11px" class="small">
+   ${[["Connect a free OpenRouter model","Next step"],["Pair the Windows bridge","Planned"],["Choose first mission","Your call"]].map(([t,w])=>`<div class="between"><span>▸ ${t}</span><span class="muted">${w}</span></div>`).join('')}
+   </div><p class="small muted">Sample starter tasks — replace them in Projects &amp; Tasks.</p></section>
+ </div>`;
+}
+function bindHome(){
+ const log=JSON.parse(localStorage.getItem('ultron_activity')||'[]');
+ $('#activity').innerHTML=(log.length?log.slice(0,4):[{t:'ULTRON Ultimate UI opened',w:'just now'},{t:'338-screen inventory loaded',w:'just now'}])
+  .map(a=>`<div class="between small"><span>✓ ${esc(a.t)}</span><span class="muted">${esc(a.w)}</span></div>`).join('');
+ $('#cmdform').onsubmit=e=>{e.preventDefault();runCommand($('#cmdinput').value)};
+ $('#cmdmic').onclick=()=>voiceInput(t=>{$('#cmdinput').value=t;runCommand(t)});
+}
+function logActivity(t){const log=JSON.parse(localStorage.getItem('ultron_activity')||'[]');log.unshift({t,w:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})});localStorage.setItem('ultron_activity',JSON.stringify(log.slice(0,30)))}
+function runCommand(raw){
+ const q=(raw||'').trim();if(!q)return;logActivity('Command: '+q);
+ const low=q.toLowerCase().replace(/^open\s+/,'');
+ const hit=SCREENS.find(s=>s.name.toLowerCase()===low)||SCREENS.find(s=>s.name.toLowerCase().includes(low))||SCREENS.find(s=>low.split(/\s+/).every(w=>s.name.toLowerCase().includes(w)));
+ if(hit){toast('Opening '+hit.name,'Screen '+hit.id+' of 338');go(hit.id);return}
+ sessionStorage.setItem('ultron_chat_seed',q);go(3);
+}
+function voiceInput(cb){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast('Voice input unavailable','This browser does not expose speech recognition. Type the command instead.');return}
+ const r=new SR();r.lang='en-US';r.onresult=e=>cb(e.results[0][0].transcript);
+ r.onerror=()=>toast('Voice input stopped','Microphone permission or recognition failed.');r.start();toast('Listening…','Speak now — “Hey ULTRON” wake word is a planned setting (Screen 278).');
+}
+const PURPOSE={
+A:"A primary ULTRON interface — the front door to the intelligence environment.",
+B:"Part of the Supreme Intelligence Core: understand, plan, delegate, authorize, execute, verify, report, learn.",
+C:"Part of the universal agent ecosystem — create, test, approve, deploy, monitor, update, retire.",
+D:"Free-model intelligence. OpenRouter first, capability routing, no paid fallback — ever.",
+E:"Your Digital Twin: user-controlled profile, approved memory and permission boundaries. It never impersonates you.",
+F:"Knowledge and research with sources, evidence and a clear line between verified fact, inference and uncertainty.",
+G:"Windows computer control in Observe, Assist and Execute modes — sensitive actions always need approval.",
+H:"Browser and file intelligence with permissions, previews and approval before bulk changes.",
+I:"Developer Studio: code, test, build and package — real states only, never fake success.",
+J:"Workflow, automation and mission engine with human checkpoints, retry and recovery.",
+K:"Universal integrations — free tiers only, scoped permissions, health and history.",
+L:"Productivity, creative, content, business and data workspaces in one environment.",
+M:"Memory, management, approvals and analytics — transparent, correctable, deletable.",
+N:"Enterprise-grade layered security and Guardian Intelligence. Never claimed 100% unhackable.",
+O:"System intelligence, reliability, simulation, backup and recovery — verified, not assumed.",
+P:"A dedicated full-size settings screen. Changes here are saved locally in this prototype.",
+Q:"Authentication and high-trust dialogs — clear risk, clear choice, no hidden permissions."};
+function purpose(s){return PURPOSE[s.group]}
+function stateTabs(){return `<div class="tabs" role="tablist">${["Overview","Empty","Loading","Error","Disconnected","Quota exhausted"].map((t,i)=>`<button class="tab ${i?'':'active'}" data-state="${t}">${t}</button>`).join('')}</div>`}
+function stateView(state,s){
+ if(state==='Empty')return `<section class="panel empty"><div class="iconbox" style="margin:0 auto 10px">◎</div><h3>Nothing here yet</h3><p>${esc(s.name)} is ready. Create the first item or connect the required free service to begin.</p><button class="btn" onclick="toast('Prototype action','This creates nothing until the backend is connected.')">Create first item</button></section>`;
+ if(state==='Loading')return `<section class="panel"><h3>Loading ${esc(s.name)}…</h3><div class="skel" style="width:72%"></div><div class="skel"></div><div class="skel" style="width:55%"></div><p class="small muted">Skeleton state — controls stay usable, layout does not jump.</p></section>`;
+ if(state==='Error')return `<section class="panel" style="border-color:rgba(255,82,104,.6)"><span class="badge err">Error</span><h3 style="margin:10px 0 6px">Something failed — here is exactly what</h3><p class="muted">The request could not complete. No partial action was marked successful. Retry, check Diagnostics (Screen 254), or export the error report.</p><div class="row"><button class="btn" onclick="toast('Retry queued','Prototype: no backend call was made.')">Retry</button><button class="btn ghost" onclick="go(254)">Open Diagnostics</button></div></section>`;
+ if(state==='Disconnected')return `<section class="panel" style="border-color:rgba(255,181,71,.6)"><span class="badge warn">Cloud unavailable</span><h3 style="margin:10px 0 6px">Cloud-dependent work is paused</h3><p class="muted">ULTRON has no offline AI mode by design. Local UI, settings and history stay available; AI tasks resume when a free provider is connected.</p><button class="btn" onclick="go(53)">Open Model Center</button></section>`;
+ if(state==='Quota exhausted')return `<section class="panel" style="border-color:rgba(231,182,78,.65)"><span class="badge proto">Free quota exhausted</span><h3 style="margin:10px 0 6px">Free limit reached — no paid fallback</h3><p class="muted">FREE_ONLY_POLICY blocks paid models and paid APIs. Wait for the free quota reset or route to another eligible free model.</p><div class="row"><button class="btn gold" onclick="go(62)">Free Quota Monitor</button><button class="btn ghost" onclick="go(64)">Policy Center</button></div></section>`;
+ return null;
+}
+function metrics(s){const seed=s.id;const vals=[["Status","Planned"],["Connected","No"],["Pending approvals","0"],["Free-only","Enforced"]];
+ return `<div class="grid g4">${vals.map(([n,v],i)=>`<section class="panel"><div class="small muted" style="letter-spacing:1.4px;text-transform:uppercase">${n}</div><div class="metric" style="font-size:24px;margin-top:6px;color:${i===3?'var(--ok)':'#fff'}">${v}</div><div class="bar ${['','purple','gold',''][i]}" style="margin-top:10px"><i style="width:${[38,8,4,100][i]}%"></i></div></section>`).join('')}</div>`}
+function sampleTable(s){const rows=[["Sample item — labelled prototype content","Planned","—"],["Waiting for a connected free service","Not configured","—"],["Approval checkpoint before any sensitive action","Designed","You"]];
+ return `<section class="panel"><div class="between"><h3>${esc(s.name)} — workspace</h3><span class="badge proto">Sample content</span></div>
+ <table><thead><tr><th>Item</th><th>State</th><th>Owner</th><th></th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><td>${r[0]}</td><td><span class="badge ${r[1]==='Designed'?'ok':'warn'}">${r[1]}</span></td><td>${r[2]}</td><td><button class="chip" onclick="approvalDemo('${esc(s.name)}')">Review</button></td></tr>`).join('')}
+ </tbody></table><p class="small muted">Real data appears only after the relevant backend, bridge or free provider is connected and verified.</p></section>`}
+function permissionPanel(s){return `<section class="panel"><div class="between"><h3>Permissions &amp; approval</h3><span class="badge purple">Zero-trust</span></div>
+ <p class="small muted" style="line-height:1.6">Low-risk actions may run inside granted permissions. Sensitive actions need approval; high-impact actions need explicit confirmation. No agent can escalate its own permissions, and every significant action is auditable.</p>
+ <div class="row"><button class="btn purple" onclick="approvalDemo('${esc(s.name)}')">Preview approval request</button><button class="btn ghost" onclick="go(216)">Approval Inbox</button></div></section>`}
+function archetype(s){
+ const n=s.name.toLowerCase();
+ if(s.group==='P'||/settings|preferences|policy$/.test(n))return 'settings';
+ if(s.group==='Q')return 'dialog';
+ if(/marketplace|library|directory|templates|agents$|collections|profiles|bookmarks/.test(n))return 'cards';
+ if(/history|logs|activity|timeline|evidence|reports/.test(n))return 'timeline';
+ if(/monitor|health|analytics|usage|performance|diagnostics|intelligence$/.test(n))return 'monitor';
+ if(/editor|builder|creator|factory|studio|workspace|playground|canvas/.test(n))return 'editor';
+ return 'dashboard';
+}
+function bodyFor(s){
+ const a=archetype(s);
+ if(s.id===139)return workflowHTML();
+ if(s.id===173)return kanbanHTML();
+ if(s.id===123)return codeHTML();
+ if(s.id===106)return browserHTML();
+ if(s.id===175)return calendarHTML();
+ if(a==='settings')return settingsHTML(s);
+ if(a==='dialog')return dialogHTML(s);
+ if(a==='cards')return cardsHTML(s);
+ if(a==='timeline')return `<div class="grid g2"><section class="panel"><h3>Timeline</h3><div class="timeline" style="margin-top:16px">${[["Designed","This screen exists in the Ultimate UI prototype."],["Awaiting connection","Backend / bridge / free provider not connected yet."],["Verification pending","Nothing is marked complete without evidence."]].map(([t,d])=>`<div><b>${t}</b><div class="small muted">${d}</div></div>`).join('')}</div></section>${permissionPanel(s)}</div><div style="height:14px"></div>${sampleTable(s)}`;
+ if(a==='monitor')return `${metrics(s)}<div style="height:14px"></div><div class="grid g2"><section class="panel"><div class="between"><h3>Trend</h3><span class="badge proto">Sample — not live</span></div><div style="display:flex;align-items:end;gap:7px;height:150px;margin-top:16px">${[35,52,44,68,58,80,64,90,74,96,84,100].map((v,i)=>`<div title="${v}" style="flex:1;height:${v}%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,${i%3?'var(--cyan)':'var(--violet)'},rgba(8,124,255,.25))"></div>`).join('')}</div><p class="small muted">Cyan = primary series, violet = comparison, gold = milestone. Real values only after connection.</p></section>${permissionPanel(s)}</div>`;
+ if(a==='editor')return `<div class="grid" style="grid-template-columns:250px 1fr 280px"><section class="panel"><h3>Library</h3>${["Trigger","AI Agent","Logic","Data","Integration","Approval","Notification"].map(x=>`<button class="invitem" style="margin-top:8px" onclick="toast('${x} node','Drag-and-drop editing is the next build step.')"><span>${x}</span><span>＋</span></button>`).join('')}</section>
+ <section class="panel"><div class="between"><h3>${esc(s.name)} canvas</h3><span class="badge proto">Prototype</span></div><div class="nodes" style="margin-top:12px">
+ <div class="node" style="left:26px;top:36px"><b>Understand</b><div class="small muted">Intent + context</div></div>
+ <div class="node purple" style="left:250px;top:120px"><b>Delegate</b><div class="small muted">Selected agents</div></div>
+ <div class="node gold" style="left:470px;top:36px"><b>Approve</b><div class="small muted">Human checkpoint</div></div>
+ <div class="node" style="left:470px;top:220px"><b>Verify</b><div class="small muted">Evidence required</div></div></div></section>
+ <section class="panel"><h3>Inspector</h3><div class="field" style="margin-top:12px"><label>Name</label><input value="${esc(s.name)}"></div><div class="field"><label>Model route</label><select><option>Free models only</option><option>OpenRouter :free</option></select></div><div class="field"><label>Autonomy</label><select><option>Hybrid — approval for sensitive actions</option><option>Manual</option><option>Assisted</option></select></div><button class="btn" onclick="toast('Saved locally','Prototype settings persist in this browser only.')">Save</button></section></div>`;
+ return `${metrics(s)}<div style="height:14px"></div><div class="grid g2">${sampleTable(s)}${permissionPanel(s)}</div>`;
+}
+function settingsHTML(s){
+ const key='ultron_settings_'+s.id;const saved=JSON.parse(localStorage.getItem(key)||'{}');
+ const opts=[["Enable this module",true],["Require approval for sensitive actions",true],["Show in sidebar",true],["Low-resource behaviour",false],["Voice feedback",false]];
+ return `<div class="grid g2"><section class="panel"><h3>${esc(s.name)}</h3><p class="small muted">Full-size settings screen (Group P). Toggles save locally in this prototype.</p>
+ ${opts.map(([n,d],i)=>`<div class="between" style="padding:12px 0;border-bottom:1px solid var(--line2)"><span>${n}</span><label class="switch"><input type="checkbox" data-set="${i}" ${saved[i]??d?'checked':''}><i></i></label></div>`).join('')}
+ <div class="field" style="margin-top:14px"><label>Default route</label><select id="setroute"><option>Free models only — no paid fallback</option><option>Ask me every time</option></select></div>
+ <button class="btn" id="setsave">Save settings</button></section>${permissionPanel(s)}</div>
+ <script>document.getElementById('setsave').onclick=()=>{const o={};document.querySelectorAll('[data-set]').forEach(c=>o[c.dataset.set]=c.checked);localStorage.setItem('${key}',JSON.stringify(o));toast('Settings saved','${esc(s.name)} preferences stored locally.')}</`+`script>`;
+}
+function dialogHTML(s){
+ const danger=/deletion|lockdown|administrator|installation/.test(s.name.toLowerCase());
+ return `<div style="display:grid;place-items:center;padding:26px 0"><section class="modal" style="position:static;width:min(560px,94vw)">
+ <span class="badge ${danger?'err':'purple'}">${danger?'High-risk approval':'Secure dialog'}</span>
+ <h2 style="margin:12px 0 8px">${esc(s.name)}</h2>
+ <p class="muted" style="line-height:1.65">This is the designed ${esc(s.name.toLowerCase())} experience. It states the requesting agent, the exact action, the target, the data involved, the risk and whether it can be undone — before you decide. Nothing is hidden in a small menu.</p>
+ <table><tbody>${[["Requesting agent","— none (prototype)"],["Target","— not connected"],["Risk",danger?"High":"Standard"],["Undo",danger?"May not be possible":"Reversible"]].map(r=>`<tr><td class="muted">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
+ <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn ghost" onclick="toast('Denied','No action was taken.')">Deny</button>
+ <button class="btn ${danger?'danger':'gold'}" onclick="toast('Prototype only','No real action ran. Connect the backend to enable this flow.')">Allow once</button></div></section></div>`;
+}
+function cardsHTML(s){
+ const items=["Research","Coding","Automation","Security","Content","Data","Browser","Knowledge"].map(x=>x+" Agent");
+ return `<div class="grid g4">${items.map((n,i)=>`<section class="panel"><div class="between"><div class="iconbox">${i%2?'⬢':'⬡'}</div><span class="badge ${i<2?'ok':'purple'}">${i<2?'Ready to inspect':'Planned'}</span></div>
+ <h3 style="margin:11px 0 5px">${n}</h3><p class="small muted">Capabilities, permissions, required tools, supported free models, version and security inspection shown before install.</p>
+ <div class="between small"><span class="muted">Permissions</span><b>Scoped</b></div><div class="between small" style="margin:5px 0 12px"><span class="muted">Verified</span><b>Pending</b></div>
+ <button class="btn ghost" style="width:100%" onclick="approvalDemo('${n} installation')">Inspect before install</button></section>`).join('')}</div>
+ <p class="small muted" style="margin-top:12px">Sample catalogue cards. Untrusted agents are never installed without inspection and your approval.</p>`;
+}
+function workflowHTML(){return bodyForEditorOnly()}
+function bodyForEditorOnly(){const s=SCREENS[138];return `<section class="panel"><div class="between"><h3>Workflow canvas</h3><div class="row"><button class="chip" onclick="go(142)">Debugger</button><button class="chip" onclick="go(143)">Simulator</button><button class="btn" onclick="toast('Prototype','Execution needs the automation engine backend.')">Test run</button></div></div>
+<div class="nodes" style="margin-top:14px;min-height:400px">
+<div class="node" style="left:30px;top:50px"><b>▶ Trigger</b><div class="small muted">Manual / schedule / event</div></div>
+<div class="node purple" style="left:270px;top:150px"><b>⬢ AI Agent</b><div class="small muted">Free model route</div></div>
+<div class="node" style="left:510px;top:50px"><b>⑂ Logic</b><div class="small muted">Branch / condition</div></div>
+<div class="node gold" style="left:510px;top:260px"><b>✓ Approval</b><div class="small muted">Human checkpoint</div></div>
+<div class="node" style="left:750px;top:150px"><b>✉ Notify</b><div class="small muted">Result + evidence</div></div></div>
+<p class="small muted">Simulated, proposed, approved, executed and verified states are always shown separately — simulation is never presented as completion.</p></section>`}
+function kanbanHTML(){const cols=[["Queued",["Connect free model","Pair Windows bridge"]],["Planning",["First mission roadmap"]],["Awaiting approval",["Agent installation inspection"]],["Verified",[]]];
+ return `<div class="kanban">${cols.map(([c,items])=>`<div class="kcol"><b>${c}</b>${items.map(t=>`<div class="kcard"><b class="small">${t}</b><div class="small muted" style="margin-top:5px">Sample task • Free-only</div></div>`).join('')||'<div class="small muted">Empty — nothing verified yet, and that is stated honestly.</div>'}</div>`).join('')}</div>`}
+function codeHTML(){return `<div class="grid" style="grid-template-columns:230px 1fr"><section class="panel"><h3>Project Explorer</h3>${["index.html","main.go","screens.json","docs/"].map(f=>`<button class="invitem mono" style="margin-top:8px"><span>${f}</span></button>`).join('')}</section>
+<section class="panel"><div class="between"><h3>Code Editor</h3><span class="badge proto">Sample code</span></div>
+<pre class="code">// ULTRON free-only routing guard
+const FREE_ONLY_POLICY = {
+  paidModels: "blocked",
+  paidApis: "blocked",
+  paidFallback: "blocked",
+  validateBeforeExecution: true
+};
+
+function route(task) {
+  const model = pickEligibleFreeModel(task.capability);
+  if (!model) return pause("Free quota exhausted — no paid fallback");
+  return executeWithApproval(model, task);
+}</pre>
+<div class="row"><button class="btn" onclick="toast('Prototype','Build/test states appear only from real runs.')">Run tests</button><button class="btn ghost" onclick="go(135)">EXE Packaging</button></div></section></div>`}
+function browserHTML(){return `<section class="panel"><div class="row"><button class="hbtn">←</button><button class="hbtn">→</button><button class="hbtn">⟳</button>
+<input value="about:ultron — browser not connected in this prototype" style="flex:1;background:rgba(3,7,18,.65);border:1px solid var(--line2);border-radius:999px;padding:9px 15px;color:var(--ice)" aria-label="Address">
+<button class="btn ghost" onclick="go(107)">AI Side Panel</button></div>
+<div class="empty"><div class="iconbox" style="margin:0 auto 10px">◎</div><h3>ULTRON Browser — designed, not yet wired</h3>
+<p>Tabs, profiles, history, bookmarks, downloads, site permissions and multi-tab research each have their own screen (106–113). No page is faked as loaded.</p></div></section>`}
+function calendarHTML(){const days=Array.from({length:35},(_,i)=>i-2);
+ return `<section class="panel"><div class="between"><h3>Calendar</h3><span class="badge proto">Sample month</span></div>
+ <div class="grid" style="grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<b class="small muted" style="text-align:center">${d}</b>`).join('')}
+ ${days.map(d=>`<div class="kcard" style="min-height:74px;${d===19?'border-color:var(--cyan);box-shadow:0 0 14px rgba(0,223,255,.3)':''}"><b>${d>0&&d<=31?d:''}</b>${d===19?'<div class="small" style="color:var(--cyan);margin-top:5px">ULTRON Ultimate UI</div>':''}</div>`).join('')}</div></section>`}
+function screenHTML(s){
+ const rel=SCREENS.filter(x=>x.group===s.group&&x.id!==s.id).slice(0,6);
+ return `<div class="pagehead"><div style="flex:1;min-width:280px">
+ <div class="crumb">Group ${s.group} • ${esc(s.groupTitle)} • Screen ${s.id} / 338 • Batch ${s.batch}</div>
+ <h1>${esc(s.name)}</h1><p class="sub">${purpose(s)}</p>
+ <div class="row" style="margin-top:10px;flex-wrap:wrap">${badges(s)}</div></div>
+ <div class="row"><button class="btn ghost" onclick="go('inventory')">All screens</button>
+ <button class="btn" onclick="approvalDemo('${esc(s.name)}')">Primary action</button></div></div>
+ ${stateTabs()}<div id="screenbody">${bodyFor(s)}</div>
+ <section class="panel" style="margin-top:14px"><h3>Connected screens in Group ${s.group}</h3>
+ <div class="chips" style="margin-top:11px">${rel.map(r=>`<button class="chip" onclick="go(${r.id})">${r.id}. ${esc(r.name)}</button>`).join('')}</div></section>`;
+}
+function bindScreen(s){
+ $$('#main [data-state]').forEach(t=>t.onclick=()=>{$$('#main [data-state]').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+  const v=stateView(t.dataset.state,s);$('#screenbody').innerHTML=v||bodyFor(s);if(!v)bindScreen(s)});
+}
+function approvalDemo(what){
+ $('#modalroot').innerHTML=`<div class="overlay" id="ov"><section class="modal" role="dialog" aria-modal="true" aria-label="Approval request">
+ <span class="badge proto">Approval checkpoint — prototype</span><h2 style="margin:12px 0 6px">${esc(what)}</h2>
+ <p class="muted">Every approval shows the full picture before you decide.</p>
+ <table><tbody>${[["Requesting agent","— none connected yet"],["Your objective","Stated in your own words at request time"],["Proposed action",what],["Target","— not connected"],["Data involved","None in this prototype"],["Risk","Assessed per action"],["Undo","Stated before approval"]].map(r=>`<tr><td class="muted" style="width:190px">${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+ <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn ghost" id="deny">Deny</button>
+ <button class="btn gold" id="allow">Allow once</button></div></section></div>`;
+ const close=()=>$('#modalroot').innerHTML='';
+ $('#ov').onclick=e=>{if(e.target.id==='ov')close()};
+ $('#deny').onclick=()=>{close();toast('Denied','No action was taken. The denial is auditable.')};
+ $('#allow').onclick=()=>{close();toast('Prototype only','Approval recorded locally; no real action ran without a backend.')};
+}
+function chatHTML(){return `<div class="pagehead"><div><div class="crumb">Group A • Screen 3 / 338</div><h1>AI Chat</h1>
+<p class="sub">Talk with ULTRON. No model is connected yet, so this chat routes commands inside the UI and says so plainly — it never fakes an AI reply.</p>
+<div class="row" style="margin-top:10px"><span class="badge warn">Model: none selected</span><span class="badge ok">Free-only</span><span class="badge proto">Prototype</span></div></div>
+<button class="btn" onclick="go(53)">Connect free model</button></div>
+<section class="panel"><div class="chatlog" id="chatlog">
+<div class="msg ai">Hello, I'm ULTRON. The complete 338-screen interface is ready. Connect a free OpenRouter model in the Model Center and I will answer with real AI — until then, type “open agent marketplace”, “open security center”, or any screen name and I will take you there.</div></div>
+<form class="command" id="chatform"><button type="button" class="round" id="chatmic" aria-label="Voice input">🎙</button>
+<input id="chatinput" placeholder="Message ULTRON…  (try: open workflow builder)" aria-label="Message">
+<button class="round" style="background:linear-gradient(90deg,var(--blue),var(--cyan));color:#fff" aria-label="Send">➤</button></form>
+<div class="chips" style="margin-top:12px">${["open agent marketplace","open free-only policy center","open guardian intelligence","help"].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('')}</div></section>`}
+function bindChat(){
+ const seed=sessionStorage.getItem('ultron_chat_seed');sessionStorage.removeItem('ultron_chat_seed');
+ const send=q=>{if(!q.trim())return;const log=$('#chatlog');
+  log.insertAdjacentHTML('beforeend',`<div class="msg user">${esc(q)}</div>`);
+  const low=q.toLowerCase().replace(/^open\s+/,'');
+  const hit=SCREENS.find(s=>s.name.toLowerCase().includes(low));
+  const reply=hit?`Opening ${hit.name} (Screen ${hit.id} of 338)…`
+   :low==='help'?'Commands I can route right now: any of the 338 screen names, for example “open model center” or “open emergency lockdown”. Real AI answers start after a free model is connected — no paid fallback, by policy.'
+   :'No AI model is connected yet, so I will not invent an answer. Connect a free OpenRouter model in the Model Center (Screen 53), or ask me to open any of the 338 screens.';
+  log.insertAdjacentHTML('beforeend',`<div class="msg ai">${esc(reply)}</div>`);
+  log.lastElementChild.scrollIntoView({behavior:'smooth'});
+  if(hit)setTimeout(()=>go(hit.id),650);logActivity('Chat: '+q)};
+ $('#chatform').onsubmit=e=>{e.preventDefault();send($('#chatinput').value);$('#chatinput').value=''};
+ $$('#main [data-q]').forEach(b=>b.onclick=()=>send(b.dataset.q));
+ $('#chatmic').onclick=()=>voiceInput(send);
+ if(seed)send(seed);
+}
+function voiceHTML(){return `<div class="pagehead"><div><div class="crumb">Group A • Screen 4 / 338</div><h1>Voice Assistant</h1>
+<p class="sub">Voice-first ULTRON. “Hey ULTRON” wake word is designed (Screen 278); push-to-talk works here where the browser supports speech recognition.</p></div></div>
+<div class="grid g2"><section class="panel" style="text-align:center;padding:34px">
+<div id="voicemic" style="width:150px;height:150px;margin:0 auto;border-radius:50%;border:2.5px solid var(--cyan);display:grid;place-items:center;font-size:52px;background:radial-gradient(circle,rgba(0,223,255,.35),transparent 72%);box-shadow:0 0 44px rgba(0,223,255,.5);animation:pulse 1.8s infinite">🎙</div>
+<h2 style="margin:18px 0 4px" id="voicestate">Ready</h2><p class="muted">“Hey ULTRON”</p>
+<div style="display:flex;justify-content:center;margin:14px 0">${wave(30)}</div>
+<button class="btn" id="voicebtn">Push to talk</button>
+<p class="small muted" id="transcript" style="margin-top:14px">Transcript appears here. Audio is processed by your browser's speech service where available.</p></section>
+<section class="panel"><h3>Voice states</h3><div class="chips" style="margin:12px 0">${["Idle","Listening","Processing","Speaking","Executing","Approval required","Error","Cloud unavailable"].map(s=>`<span class="badge ${s==='Error'?'err':s==='Approval required'?'proto':'purple'}">${s}</span>`).join('')}</div>
+<h3 style="margin-top:18px">Voice settings</h3><p class="small muted">Wake word, microphone, speaker, language, sensitivity, speech rate, interruption and transcript each have a dedicated screen.</p>
+<div class="row"><button class="btn ghost" onclick="go(276)">Voice Settings</button><button class="btn ghost" onclick="go(278)">Wake Word</button></div></section></div>`}
+function bindVoice(){$('#voicebtn').onclick=()=>{$('#voicestate').textContent='Listening…';
+ voiceInput(t=>{$('#voicestate').textContent='Heard you';$('#transcript').textContent='“'+t+'”';setTimeout(()=>runCommand(t),500)})}}
+function inventoryHTML(){
+ const groups=[...new Set(SCREENS.map(s=>s.group))];
+ return `<div class="pagehead"><div><div class="crumb">Ultimate • Part 6 inventory</div><h1>All 338 Screens</h1>
+ <p class="sub">Every interface is its own full-size screen — no collage, no tiny previews. Same style, color, brightness and contrast as your reference picture on every screen.</p>
+ <div class="row" style="margin-top:10px"><span class="badge ok">338 / 338 built</span><span class="badge purple">17 groups A–Q</span><span class="badge proto">14 Stitch batches</span></div></div></div>
+ <div class="searchbar" style="margin:0 0 16px;max-width:560px"><span>⌕</span><input id="invsearch" placeholder="Search 338 screens… e.g. lockdown, quota, marketplace" aria-label="Search screens"></div>
+ <div id="invbody">${groups.map(g=>{const items=SCREENS.filter(s=>s.group===g);
+  return `<section class="panel" style="margin-bottom:14px"><div class="between"><h3>Group ${g} — ${esc(items[0].groupTitle)}</h3><span class="badge">${items.length} screens • Batch ${items[0].batch}</span></div>
+  <div class="grid g3" style="margin-top:12px">${items.map(s=>`<button class="invitem" data-name="${esc(s.name.toLowerCase())}" onclick="go(${s.id})"><span><b class="mono" style="color:var(--cyan)">${String(s.id).padStart(3,'0')}</b>&nbsp; ${esc(s.name)}</span><span>→</span></button>`).join('')}</div></section>`}).join('')}</div>`;
+}
+function bindInventory(){$('#invsearch').oninput=e=>{const q=e.target.value.toLowerCase();
+ $$('#invbody .invitem').forEach(b=>b.style.display=b.dataset.name.includes(q)?'':'none');
+ $$('#invbody section').forEach(sec=>sec.style.display=[...sec.querySelectorAll('.invitem')].some(b=>b.style.display!=='none')?'':'none')}}
+const PALETTE=[["Obsidian Black","#030712"],["Midnight Navy","#061329"],["Deep Space Blue","#071B35"],["Dark Metallic Blue","#0B2443"],["Electric Blue","#087CFF"],["Neon Cyan","#00DFFF"],["Holographic Blue","#21A8FF"],["Ice Blue","#A8E8FF"],["Royal Purple","#783EFF"],["Neon Violet","#A34FFF"],["Deep Purple","#3E1C79"],["Chrome Silver","#BFCBDA"],["Titanium","#8998AC"],["Metallic White","#EAF3FF"],["Royal Gold","#E7B64E"],["Amber","#FFCC69"],["Success","#00E69A"],["Warning","#FFB547"],["Error","#FF5268"],["Information","#35A8FF"]];
+function designHTML(){return `<div class="pagehead"><div><div class="crumb">Ultimate • Part 3 + Part 30</div><h1>Design System</h1>
+<p class="sub">Locked to your reference picture: bright cinematic command center, electric-blue and cyan illumination, royal-purple intelligence accents, controlled gold, deep navy metallic panels. Every one of the 338 screens uses these exact tokens — same style, color, brightness and contrast.</p></div></div>
+<section class="panel"><h3>Official palette</h3><div class="grid g6" style="margin-top:14px">
+${PALETTE.map(([n,c])=>`<div><div class="swatch" style="background:${c}"></div><b class="small">${n}</b><div class="small muted mono">${c}</div></div>`).join('')}</div></section>
+<div class="grid g3" style="margin-top:14px">
+<section class="panel"><h3>Typography</h3><p class="muted small" style="line-height:1.8">Headings — Space Grotesk<br>Interface — Inter / Segoe UI<br>Technical labels — Rajdhani<br>Code &amp; telemetry — JetBrains Mono<br>Readability is never sacrificed for futuristic appearance.</p></section>
+<section class="panel"><h3>Materials</h3><p class="muted small" style="line-height:1.8">Dark metallic surfaces • black chrome • titanium • translucent holographic glass • fine illuminated borders • controlled inner glow • technical corners • layered premium panels.</p></section>
+<section class="panel"><h3>Brightness &amp; contrast rule</h3><p class="muted small" style="line-height:1.8">Strong but controlled blue illumination, bright cyan edges, visible holographic outlines, deep shadows, high text contrast. No washed-out panels, no blinding neon, no low-contrast technical text — on any screen.</p></section></div>
+<section class="panel" style="margin-top:14px"><h3>Components</h3><div class="row" style="margin-top:14px;flex-wrap:wrap">
+<button class="btn">Primary</button><button class="btn ghost">Secondary</button><button class="btn purple">Intelligence</button>
+<button class="btn gold">Approval</button><button class="btn danger">Danger</button><button class="btn" disabled>Disabled</button>
+<span class="badge ok">Verified</span><span class="badge warn">Awaiting approval</span><span class="badge err">Error</span><span class="badge proto">Prototype</span></div>
+<div class="tabs" style="margin-top:16px"><button class="tab active">Active tab</button><button class="tab">Tab</button><button class="tab">Tab</button></div>
+<div class="between" style="max-width:420px"><span>Toggle</span><label class="switch"><input type="checkbox" checked><i></i></label></div></section>`}
+const AGENT_CATS=[
+["Core Intelligence","Orchestrator|Planner|Decision Agent|Reasoning Agent|Supervisor|Delegation Agent|Memory Manager|Context Manager|Verification Agent|Recovery Agent|Optimization Agent|Policy Agent"],
+["Research","Web Research|Academic Research|Scientific Research|Historical Research|News Research|Market Research|Competitor Research|Fact Checker|Source Verification|Literature Review|Document Research|Patent Research"],
+["Software Engineering","Software Architect|Frontend Developer|Backend Developer|Full-stack Developer|Python Developer|JavaScript Developer|TypeScript Developer|Java Developer|C++ Developer|C# Developer|PHP Developer|Rust Developer|Go Developer|Mobile Developer|Desktop Developer|Web Developer|API Developer|Database Engineer|DevOps Engineer|Git Specialist|Debugger|QA Tester|Code Reviewer|Documentation Agent"],
+["AI and Machine Learning","AI Researcher|ML Engineer|Deep Learning Specialist|LLM Specialist|RAG Specialist|Fine-tuning Specialist|Prompt Engineer|Computer Vision Agent|NLP Agent|Speech AI Agent|Model Evaluation Agent|Dataset Agent|AI Safety Agent|AI Automation Architect|Multi-Agent Architect"],
+["Business","Business Strategist|Business Analyst|Operations Agent|HR Agent|Recruitment Agent|Customer Support Agent|Sales Agent|Lead Generation Agent|Marketing Agent|Product Manager|Project Manager|Finance Agent|Procurement Agent|Inventory Agent|Supply Chain Agent|Risk Analyst"],
+["Creative and Media","Graphic Designer|Logo Designer|UI Designer|UX Researcher|Brand Strategist|Video Editor|Video Producer|YouTube Specialist|Thumbnail Designer|Scriptwriter|Copywriter|Content Creator|Social Media Manager|SEO Specialist|Image Specialist|Audio Specialist|Podcast Producer|Presentation Designer"],
+["Data and Analytics","Data Analyst|Data Scientist|Data Engineer|Visualization Specialist|Spreadsheet Specialist|SQL Analyst|Statistician|Forecasting Agent|Dashboard Builder|Data Cleaning Agent|Data Validation Agent|Business Intelligence Analyst"],
+["Cybersecurity and IT","Security Operations Agent|Threat Intelligence Agent|Authorized Vulnerability Assessment Agent|Malware Analysis Agent|Network Monitor|IT Support|Windows Troubleshooting Agent|System Administrator|Backup Agent|Privacy Agent|Compliance Agent|Incident Response Agent|Security Auditor"],
+["Productivity and Education","Personal Assistant|Planner|Calendar Agent|Email Assistant|Meeting Assistant|Reminder Agent|Task Manager|Notes Agent|Learning Coach|Language Tutor|Translation Agent|Study Planner|Programming Tutor|Math Tutor|Science Tutor|Exam Preparation Agent"],
+["E-commerce and Industry","E-commerce Manager|Product Research Agent|Listing Optimization Agent|Review Analysis Agent|Pricing Research Agent|Customer Query Agent|Marketplace Research Agent|Real Estate Research Agent|Legal Research Assistant|Healthcare Literature Assistant|Engineering Research Agent|Logistics Agent|Agriculture Research Agent|Hospitality Agent|Environmental Research Agent"]];
+function agentsHTML(){const total=AGENT_CATS.reduce((a,c)=>a+c[1].split('|').length,0);
+ return `<div class="pagehead"><div><div class="crumb">Ultimate • Part 9</div><h1>Agent Categories</h1>
+ <p class="sub">${total} specialist agent types across ${AGENT_CATS.length} categories — unlimited creation conceptually, practical resource and concurrency limits in reality. Regulated specialists state their limits and never pretend to replace licensed professionals.</p>
+ <div class="row" style="margin-top:10px"><button class="btn" onclick="go(23)">Agent Factory</button><button class="btn ghost" onclick="go(41)">Marketplace</button></div></div></div>
+ ${AGENT_CATS.map(([cat,names])=>`<section class="panel" style="margin-bottom:14px"><div class="between"><h3>${cat}</h3><span class="badge purple">${names.split('|').length} agents</span></div>
+ <div class="chips" style="margin-top:12px">${names.split('|').map(n=>`<button class="chip" onclick="go(25)">${n}</button>`).join('')}</div></section>`).join('')}`}
+function batchesHTML(){const b=[[1,"Design system and Home"],[2,"Chat, Voice and Command Center"],[3,"Agent ecosystem"],[4,"Model Center, Digital Twin and Knowledge"],[5,"Research and Computer Control"],[6,"Browser, Files and Developer Studio"],[7,"Workflow and Automation"],[8,"Productivity and Creative"],[9,"Business and Data Intelligence"],[10,"Security and System"],[11,"Memory, Analytics and Management"],[12,"All Settings"],[13,"Authentication, dialogs and global interactions"],[14,"Responsive states and final quality audit"]];
+ return `<div class="pagehead"><div><div class="crumb">Ultimate • Part 4</div><h1>Stitch Batches</h1>
+ <p class="sub">The 14 organized generation batches from the master prompt. In this build every batch is already delivered as live screens in one consistent design system — open the inventory to inspect any screen at full size.</p></div></div>
+ <div class="grid g2">${b.map(([n,t])=>{const c=SCREENS.filter(s=>s.batch===n).length;
+  return `<section class="panel"><div class="between"><h3>Batch ${n}</h3><span class="badge ${n===14?'gold':'ok'}">${n===14?'Audit':c+' screens'}</span></div>
+  <p class="muted">${t}</p><button class="btn ghost" onclick="go('inventory')">Inspect screens</button></section>`}).join('')}</div>`}
+function palette(){
+ $('#modalroot').innerHTML=`<div class="overlay" id="ov"><section class="modal" role="dialog" aria-label="Command palette">
+ <div class="searchbar" style="max-width:none"><span>⌕</span><input id="palinput" placeholder="Search pages, agents, tasks, settings, commands…" aria-label="Command palette search"><kbd>Esc</kbd></div>
+ <div id="palresults" style="margin-top:12px;max-height:46vh;overflow:auto"></div></section></div>`;
+ const input=$('#palinput');input.focus();
+ const draw=q=>{const hits=SCREENS.filter(s=>!q||s.name.toLowerCase().includes(q)||s.groupTitle.toLowerCase().includes(q)).slice(0,14);
+  $('#palresults').innerHTML=hits.map(s=>`<button class="paletteitem" data-id="${s.id}"><span><b class="mono" style="color:var(--cyan)">${String(s.id).padStart(3,'0')}</b>&nbsp; ${esc(s.name)}</span><span class="small muted">Group ${s.group} • ${esc(s.groupTitle)}</span></button>`).join('')
+  ||'<div class="empty"><h3>No match</h3><p>Try “agent”, “quota”, “lockdown” or “settings”.</p></div>';
+  $$('#palresults [data-id]').forEach(b=>b.onclick=()=>{$('#modalroot').innerHTML='';go(+b.dataset.id)})};
+ draw('');input.oninput=()=>draw(input.value.toLowerCase());
+ $('#ov').onclick=e=>{if(e.target.id==='ov')$('#modalroot').innerHTML=''};
+}
+function toggleFloat(){
+ const r=$('#floatroot');
+ if(r.innerHTML){r.innerHTML='';return}
+ r.innerHTML=`<div id="float"><div class="between"><b>ULTRON</b><button class="hbtn" id="floatclose" aria-label="Close floating assistant">✕</button></div>
+ <div class="mic">🎙</div><h3 id="floatstate">Listening…</h3><p class="small muted">“Hey ULTRON”</p>
+ <div style="display:flex;justify-content:center;margin:10px 0">${wave(22)}</div>
+ <form class="command" id="floatform" style="padding-left:14px"><input id="floatinput" placeholder="Type a command…" aria-label="Floating command"><button class="round" aria-label="Send">➤</button></form>
+ <div class="row" style="justify-content:center;margin-top:12px"><button class="chip" id="floatvoice">Voice</button>
+ <button class="chip" onclick="go(2)">Open dashboard</button><button class="chip" id="floatstop">Stop</button></div></div>`;
+ $('#floatclose').onclick=toggleFloat;
+ $('#floatstop').onclick=()=>{$('#floatstate').textContent='Stopped';toast('Floating assistant stopped','No task was running.')};
+ $('#floatvoice').onclick=()=>voiceInput(t=>{$('#floatstate').textContent='Heard: '+t;setTimeout(()=>runCommand(t),500)});
+ $('#floatform').onsubmit=e=>{e.preventDefault();runCommand($('#floatinput').value)};
+}
+function render(){
+ const h=location.hash||'#/screen/2';markActive();
+ const m=h.match(/^#\/screen\/(\d+)$/);
+ if(m){const s=SCREENS.find(x=>x.id===+m[1])||SCREENS[1];
+  if(s.id===2){$('#main').innerHTML=homeHTML();bindHome()}
+  else if(s.id===3){$('#main').innerHTML=chatHTML();bindChat()}
+  else if(s.id===4){$('#main').innerHTML=voiceHTML();bindVoice()}
+  else{$('#main').innerHTML=screenHTML(s);bindScreen(s)}
+ }else if(h==='#/inventory'){$('#main').innerHTML=inventoryHTML();bindInventory()}
+ else if(h==='#/design'){$('#main').innerHTML=designHTML()}
+ else if(h==='#/agents'){$('#main').innerHTML=agentsHTML()}
+ else if(h==='#/batches'){$('#main').innerHTML=batchesHTML()}
+ else{$('#main').innerHTML=homeHTML();bindHome()}
+ $('#main').scrollTop=0;
+}
+function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' • '+d.toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'})}
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette()}
+ if(e.key==='Escape'){$('#modalroot').innerHTML='';$('#floatroot').innerHTML=''}
+});
+$('#globalsearch').addEventListener('focus',e=>{e.target.blur();palette()});
+$('#bell').onclick=()=>go(215);
+$('#floatbtn').onclick=toggleFloat;
+window.addEventListener('hashchange',render);
+fetch('screens.json').then(r=>r.json()).then(data=>{SCREENS=data;renderSidebar();render();tick();setInterval(tick,20000);
+ if(!location.hash)location.hash='#/screen/2';
+}).catch(()=>{$('#main').innerHTML='<section class="panel empty"><h3>Screen inventory failed to load</h3><p>screens.json is missing next to index.html.</p></section>'});
+</script></body></html>

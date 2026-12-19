@@ -1,0 +1,2368 @@
+[
+ {
+  "id": 1,
+  "group": "A",
+  "groupTitle": "Main Interfaces",
+  "batch": 2,
+  "name": "Welcome and onboarding"
+ },
+ {
+  "id": 2,
+  "group": "A",
+  "groupTitle": "Main Interfaces",
+  "batch": 2,
+  "name": "Home Dashboard"
+ },
+ {
+  "id": 3,
+  "group": "A",
+  "groupTitle": "Main Interfaces",
+  "batch": 2,
+  "name": "AI Chat"
+ },
+ {
+  "id": 4,
+  "group": "A",
+  "groupTitle": "Main Interfaces",
+  "batch": 2,
+  "name": "Voice Assistant"
+ },
+ {
+  "id": 5,
+  "group": "A",
+  "groupTitle": "Main Interfaces",
+  "batch": 2,
+  "name": "Supreme Command Center"
+ },
+ {
+  "id": 6,
+  "group": "A",
+  "groupTitle": "Main Interfaces",
+  "batch": 2,
+  "name": "Mission Control"
+ },
+ {
+  "id": 7,
+  "group": "A",
+  "groupTitle": "Main Interfaces",
+  "batch": 2,
+  "name": "Floating Assistant"
+ },
+ {
+  "id": 8,
+  "group": "A",
+  "groupTitle": "Main Interfaces",
+  "batch": 2,
+  "name": "Global Command Palette"
+ },
+ {
+  "id": 9,
+  "group": "A",
+  "groupTitle": "Main Interfaces",
+  "batch": 2,
+  "name": "Universal Search"
+ },
+ {
+  "id": 10,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Supreme Intelligence Overview"
+ },
+ {
+  "id": 11,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Intelligence Decision Center"
+ },
+ {
+  "id": 12,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Intent and Context Inspector"
+ },
+ {
+  "id": 13,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Strategic Planning"
+ },
+ {
+  "id": 14,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Task Decomposition"
+ },
+ {
+  "id": 15,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Model Reasoning Monitor"
+ },
+ {
+  "id": 16,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Confidence and Uncertainty Inspector"
+ },
+ {
+  "id": 17,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Verification Center"
+ },
+ {
+  "id": 18,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Intelligence Routing"
+ },
+ {
+  "id": 19,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Self-Improvement and Feedback"
+ },
+ {
+  "id": 20,
+  "group": "B",
+  "groupTitle": "Supreme Intelligence",
+  "batch": 2,
+  "name": "Intelligence History"
+ },
+ {
+  "id": 21,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Dashboard"
+ },
+ {
+  "id": 22,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Creator"
+ },
+ {
+  "id": 23,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Factory"
+ },
+ {
+  "id": 24,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Template Library"
+ },
+ {
+  "id": 25,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Details"
+ },
+ {
+  "id": 26,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Instructions Editor"
+ },
+ {
+  "id": 27,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Capabilities"
+ },
+ {
+  "id": 28,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Permissions"
+ },
+ {
+  "id": 29,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Memory"
+ },
+ {
+  "id": 30,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Testing Lab"
+ },
+ {
+  "id": 31,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Evaluation"
+ },
+ {
+  "id": 32,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Version History"
+ },
+ {
+  "id": 33,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Cloning"
+ },
+ {
+  "id": 34,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Teams"
+ },
+ {
+  "id": 35,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Team Details"
+ },
+ {
+  "id": 36,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Team Communication"
+ },
+ {
+  "id": 37,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Council"
+ },
+ {
+  "id": 38,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Debate"
+ },
+ {
+  "id": 39,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent-to-Agent Activity"
+ },
+ {
+  "id": 40,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Universe Map"
+ },
+ {
+  "id": 41,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Marketplace"
+ },
+ {
+  "id": 42,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Built-in Agents"
+ },
+ {
+  "id": 43,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Custom Agents"
+ },
+ {
+  "id": 44,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Private Agents"
+ },
+ {
+  "id": 45,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Team Agents"
+ },
+ {
+  "id": 46,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Community Agents"
+ },
+ {
+  "id": 47,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Imported Agents"
+ },
+ {
+  "id": 48,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Experimental Agents"
+ },
+ {
+  "id": 49,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Security Inspection"
+ },
+ {
+  "id": 50,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Performance Center"
+ },
+ {
+  "id": 51,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Scheduler"
+ },
+ {
+  "id": 52,
+  "group": "C",
+  "groupTitle": "Universal Agent Ecosystem",
+  "batch": 3,
+  "name": "Agent Activity History"
+ },
+ {
+  "id": 53,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Model Center"
+ },
+ {
+  "id": 54,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Free Model Directory"
+ },
+ {
+  "id": 55,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Connected Providers"
+ },
+ {
+  "id": 56,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Provider Details"
+ },
+ {
+  "id": 57,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Model Comparison"
+ },
+ {
+  "id": 58,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Model Testing Playground"
+ },
+ {
+  "id": 59,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Model Routing Rules"
+ },
+ {
+  "id": 60,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Capability Registry"
+ },
+ {
+  "id": 61,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Provider Health"
+ },
+ {
+  "id": 62,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Free Quota Monitor"
+ },
+ {
+  "id": 63,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Model Usage History"
+ },
+ {
+  "id": 64,
+  "group": "D",
+  "groupTitle": "Model Intelligence",
+  "batch": 4,
+  "name": "Free-Only Policy Center"
+ },
+ {
+  "id": 65,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Digital Twin Overview"
+ },
+ {
+  "id": 66,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Personal Profile"
+ },
+ {
+  "id": 67,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Personal Goals"
+ },
+ {
+  "id": 68,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Preferences"
+ },
+ {
+  "id": 69,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Personal Knowledge"
+ },
+ {
+  "id": 70,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Twin Memory"
+ },
+ {
+  "id": 71,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Routines"
+ },
+ {
+  "id": 72,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Twin Tasks"
+ },
+ {
+  "id": 73,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Decision Support"
+ },
+ {
+  "id": 74,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Twin Permissions"
+ },
+ {
+  "id": 75,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Twin Activity"
+ },
+ {
+  "id": 76,
+  "group": "E",
+  "groupTitle": "Digital Twin",
+  "batch": 4,
+  "name": "Twin Privacy"
+ },
+ {
+  "id": 77,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Knowledge Brain"
+ },
+ {
+  "id": 78,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Knowledge Graph"
+ },
+ {
+  "id": 79,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Document Library"
+ },
+ {
+  "id": 80,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Knowledge Collections"
+ },
+ {
+  "id": 81,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Semantic Search"
+ },
+ {
+  "id": 82,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Source Manager"
+ },
+ {
+  "id": 83,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Research Studio"
+ },
+ {
+  "id": 84,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Research Workspace"
+ },
+ {
+  "id": 85,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Research Sources"
+ },
+ {
+  "id": 86,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Evidence Inspector"
+ },
+ {
+  "id": 87,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Fact Verification"
+ },
+ {
+  "id": 88,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Source Comparison"
+ },
+ {
+  "id": 89,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Research Timeline"
+ },
+ {
+  "id": 90,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Research Report Builder"
+ },
+ {
+  "id": 91,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Research History"
+ },
+ {
+  "id": 92,
+  "group": "F",
+  "groupTitle": "Knowledge and Research",
+  "batch": 5,
+  "name": "Literature and Document Review"
+ },
+ {
+  "id": 93,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Computer Control Overview"
+ },
+ {
+  "id": 94,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Live Desktop Monitor"
+ },
+ {
+  "id": 95,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Screen Understanding"
+ },
+ {
+  "id": 96,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Application Control"
+ },
+ {
+  "id": 97,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Mouse and Keyboard Control"
+ },
+ {
+  "id": 98,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Window Manager"
+ },
+ {
+  "id": 99,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "File Operations"
+ },
+ {
+  "id": 100,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Terminal Control"
+ },
+ {
+  "id": 101,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Windows System Operations"
+ },
+ {
+  "id": 102,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Action Timeline"
+ },
+ {
+  "id": 103,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Action Replay"
+ },
+ {
+  "id": 104,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Permission Checkpoint"
+ },
+ {
+  "id": 105,
+  "group": "G",
+  "groupTitle": "Computer Intelligence",
+  "batch": 5,
+  "name": "Emergency Stop"
+ },
+ {
+  "id": 106,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "ULTRON Browser"
+ },
+ {
+  "id": 107,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "Browser AI Side Panel"
+ },
+ {
+  "id": 108,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "Tab Manager"
+ },
+ {
+  "id": 109,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "Browser Profiles"
+ },
+ {
+  "id": 110,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "Browser History"
+ },
+ {
+  "id": 111,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "Bookmarks"
+ },
+ {
+  "id": 112,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "Downloads"
+ },
+ {
+  "id": 113,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "Website Permissions"
+ },
+ {
+  "id": 114,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "File Manager"
+ },
+ {
+  "id": 115,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "File Explorer"
+ },
+ {
+  "id": 116,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "File Preview"
+ },
+ {
+  "id": 117,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "Document Intelligence"
+ },
+ {
+  "id": 118,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "Duplicate Detection"
+ },
+ {
+  "id": 119,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "File Organization"
+ },
+ {
+  "id": 120,
+  "group": "H",
+  "groupTitle": "Browser and Files",
+  "batch": 6,
+  "name": "Backup and Restore Files"
+ },
+ {
+  "id": 121,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Developer Dashboard"
+ },
+ {
+  "id": 122,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Project Explorer"
+ },
+ {
+  "id": 123,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Code Editor"
+ },
+ {
+  "id": 124,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "AI Coding Assistant"
+ },
+ {
+  "id": 125,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Terminal"
+ },
+ {
+  "id": 126,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Git Center"
+ },
+ {
+  "id": 127,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Branch Manager"
+ },
+ {
+  "id": 128,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Code Review"
+ },
+ {
+  "id": 129,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Debugging Center"
+ },
+ {
+  "id": 130,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Testing Center"
+ },
+ {
+  "id": 131,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Dependency Manager"
+ },
+ {
+  "id": 132,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "API Development"
+ },
+ {
+  "id": 133,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Database Workspace"
+ },
+ {
+  "id": 134,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Build Center"
+ },
+ {
+  "id": 135,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "EXE Packaging"
+ },
+ {
+  "id": 136,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Documentation Generator"
+ },
+ {
+  "id": 137,
+  "group": "I",
+  "groupTitle": "Developer Studio",
+  "batch": 6,
+  "name": "Developer Settings"
+ },
+ {
+  "id": 138,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Workflow Dashboard"
+ },
+ {
+  "id": 139,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Workflow Builder"
+ },
+ {
+  "id": 140,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Workflow Node Library"
+ },
+ {
+  "id": 141,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Node Configuration"
+ },
+ {
+  "id": 142,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Workflow Debugger"
+ },
+ {
+  "id": 143,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Workflow Simulator"
+ },
+ {
+  "id": 144,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Automation Center"
+ },
+ {
+  "id": 145,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Active Automations"
+ },
+ {
+  "id": 146,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Scheduled Automations"
+ },
+ {
+  "id": 147,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Failed Automations"
+ },
+ {
+  "id": 148,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Automation Templates"
+ },
+ {
+  "id": 149,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Execution History"
+ },
+ {
+  "id": 150,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Mission Planner"
+ },
+ {
+  "id": 151,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Project Autopilot"
+ },
+ {
+  "id": 152,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Mission Roadmap"
+ },
+ {
+  "id": 153,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Mission Checkpoints"
+ },
+ {
+  "id": 154,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Mission Approval Center"
+ },
+ {
+  "id": 155,
+  "group": "J",
+  "groupTitle": "Automation and Missions",
+  "batch": 7,
+  "name": "Mission Recovery"
+ },
+ {
+  "id": 156,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Integration Hub"
+ },
+ {
+  "id": 157,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "AI Provider Integrations"
+ },
+ {
+  "id": 158,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Search and Research Integrations"
+ },
+ {
+  "id": 159,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Developer Integrations"
+ },
+ {
+  "id": 160,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Productivity Integrations"
+ },
+ {
+  "id": 161,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Communication Integrations"
+ },
+ {
+  "id": 162,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Storage Integrations"
+ },
+ {
+  "id": 163,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Automation Integrations"
+ },
+ {
+  "id": 164,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Analytics Integrations"
+ },
+ {
+  "id": 165,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Infrastructure Integrations"
+ },
+ {
+  "id": 166,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Integration Details"
+ },
+ {
+  "id": 167,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Connection Setup"
+ },
+ {
+  "id": 168,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Permission Configuration"
+ },
+ {
+  "id": 169,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Connector Health"
+ },
+ {
+  "id": 170,
+  "group": "K",
+  "groupTitle": "Integrations",
+  "batch": 7,
+  "name": "Integration History"
+ },
+ {
+  "id": 171,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Projects & Tasks"
+ },
+ {
+  "id": 172,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Project Details"
+ },
+ {
+  "id": 173,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Kanban Board"
+ },
+ {
+  "id": 174,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Task List"
+ },
+ {
+  "id": 175,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Calendar"
+ },
+ {
+  "id": 176,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Notes"
+ },
+ {
+  "id": 177,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Documents"
+ },
+ {
+  "id": 178,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Communication Hub"
+ },
+ {
+  "id": 179,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Email Drafting"
+ },
+ {
+  "id": 180,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Meeting Assistant"
+ },
+ {
+  "id": 181,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Learning Academy"
+ },
+ {
+  "id": 182,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Learning Dashboard"
+ },
+ {
+  "id": 183,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "AI Tutor"
+ },
+ {
+  "id": 184,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Quiz and Practice"
+ },
+ {
+  "id": 185,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Creative Studio"
+ },
+ {
+  "id": 186,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Image Studio"
+ },
+ {
+  "id": 187,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Video Studio"
+ },
+ {
+  "id": 188,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Audio Studio"
+ },
+ {
+  "id": 189,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Presentation Studio"
+ },
+ {
+  "id": 190,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Thumbnail Studio"
+ },
+ {
+  "id": 191,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Content Studio"
+ },
+ {
+  "id": 192,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Content Calendar"
+ },
+ {
+  "id": 193,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "SEO Workspace"
+ },
+ {
+  "id": 194,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Social Media Manager"
+ },
+ {
+  "id": 195,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Business Intelligence"
+ },
+ {
+  "id": 196,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Competitor Analysis"
+ },
+ {
+  "id": 197,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Market Research"
+ },
+ {
+  "id": 198,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Sales and Marketing Intelligence"
+ },
+ {
+  "id": 199,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Data Intelligence"
+ },
+ {
+  "id": 200,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Spreadsheet Analysis"
+ },
+ {
+  "id": 201,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "SQL Workspace"
+ },
+ {
+  "id": 202,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Data Visualization"
+ },
+ {
+  "id": 203,
+  "group": "L",
+  "groupTitle": "Productivity and Business",
+  "batch": 8,
+  "name": "Analytics Reports"
+ },
+ {
+  "id": 204,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Memory Center"
+ },
+ {
+  "id": 205,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Personal Memory"
+ },
+ {
+  "id": 206,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Project Memory"
+ },
+ {
+  "id": 207,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Agent Memory"
+ },
+ {
+  "id": 208,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Shared Memory"
+ },
+ {
+  "id": 209,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Memory Search"
+ },
+ {
+  "id": 210,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Memory Sources"
+ },
+ {
+  "id": 211,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Memory History"
+ },
+ {
+  "id": 212,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Task History"
+ },
+ {
+  "id": 213,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Task Details"
+ },
+ {
+  "id": 214,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Execution Evidence"
+ },
+ {
+  "id": 215,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Notifications"
+ },
+ {
+  "id": 216,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Approval Inbox"
+ },
+ {
+  "id": 217,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Analytics Center"
+ },
+ {
+  "id": 218,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Agent Analytics"
+ },
+ {
+  "id": 219,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Workflow Analytics"
+ },
+ {
+  "id": 220,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Project Analytics"
+ },
+ {
+  "id": 221,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Team Workspace"
+ },
+ {
+  "id": 222,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Team Members"
+ },
+ {
+  "id": 223,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Roles and Permissions"
+ },
+ {
+  "id": 224,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Shared Projects"
+ },
+ {
+  "id": 225,
+  "group": "M",
+  "groupTitle": "Memory and Management",
+  "batch": 11,
+  "name": "Collaboration Activity"
+ },
+ {
+  "id": 226,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Security Center"
+ },
+ {
+  "id": 227,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Security Overview"
+ },
+ {
+  "id": 228,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Identity and Authentication"
+ },
+ {
+  "id": 229,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Device Management"
+ },
+ {
+  "id": 230,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Session Management"
+ },
+ {
+  "id": 231,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Access Permissions"
+ },
+ {
+  "id": 232,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Agent Security"
+ },
+ {
+  "id": 233,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Browser Security"
+ },
+ {
+  "id": 234,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "API Security"
+ },
+ {
+  "id": 235,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Data Protection"
+ },
+ {
+  "id": 236,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Audit Logs"
+ },
+ {
+  "id": 237,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Threat Detection"
+ },
+ {
+  "id": 238,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Incident Investigation"
+ },
+ {
+  "id": 239,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Guardian Intelligence"
+ },
+ {
+  "id": 240,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Risk Assessment"
+ },
+ {
+  "id": 241,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Prompt Injection Detection"
+ },
+ {
+  "id": 242,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Suspicious Activity"
+ },
+ {
+  "id": 243,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Emergency Lockdown"
+ },
+ {
+  "id": 244,
+  "group": "N",
+  "groupTitle": "Security and Guardian",
+  "batch": 10,
+  "name": "Security Recovery"
+ },
+ {
+  "id": 245,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "System Intelligence"
+ },
+ {
+  "id": 246,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "CPU Monitor"
+ },
+ {
+  "id": 247,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "RAM Monitor"
+ },
+ {
+  "id": 248,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "GPU Monitor"
+ },
+ {
+  "id": 249,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Storage Monitor"
+ },
+ {
+  "id": 250,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Network Monitor"
+ },
+ {
+  "id": 251,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Battery Monitor"
+ },
+ {
+  "id": 252,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Process Manager"
+ },
+ {
+  "id": 253,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Startup Manager"
+ },
+ {
+  "id": 254,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Diagnostics Center"
+ },
+ {
+  "id": 255,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Desktop Bridge Health"
+ },
+ {
+  "id": 256,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Cloud Health"
+ },
+ {
+  "id": 257,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Provider Health"
+ },
+ {
+  "id": 258,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Error Reports"
+ },
+ {
+  "id": 259,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Simulation Lab"
+ },
+ {
+  "id": 260,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Shadow Execution"
+ },
+ {
+  "id": 261,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Sandbox Management"
+ },
+ {
+  "id": 262,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Backup Center"
+ },
+ {
+  "id": 263,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Recovery Center"
+ },
+ {
+  "id": 264,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Restore Points"
+ },
+ {
+  "id": 265,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Application Update Center"
+ },
+ {
+  "id": 266,
+  "group": "O",
+  "groupTitle": "System and Reliability",
+  "batch": 10,
+  "name": "Release Notes"
+ },
+ {
+  "id": 267,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "General Settings"
+ },
+ {
+  "id": 268,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Appearance"
+ },
+ {
+  "id": 269,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Themes"
+ },
+ {
+  "id": 270,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Colors and Accents"
+ },
+ {
+  "id": 271,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Typography"
+ },
+ {
+  "id": 272,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Interface Density"
+ },
+ {
+  "id": 273,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Animation and Effects"
+ },
+ {
+  "id": 274,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Dashboard Customization"
+ },
+ {
+  "id": 275,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Sidebar Customization"
+ },
+ {
+  "id": 276,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Voice Settings"
+ },
+ {
+  "id": 277,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Microphone and Audio"
+ },
+ {
+  "id": 278,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Wake Word"
+ },
+ {
+  "id": 279,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "AI Settings"
+ },
+ {
+  "id": 280,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Model Routing"
+ },
+ {
+  "id": 281,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Free-Only Policy"
+ },
+ {
+  "id": 282,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Agent Settings"
+ },
+ {
+  "id": 283,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Agent Autonomy"
+ },
+ {
+  "id": 284,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Agent Resource Limits"
+ },
+ {
+  "id": 285,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Agent Memory"
+ },
+ {
+  "id": 286,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Computer Control"
+ },
+ {
+  "id": 287,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Windows Bridge"
+ },
+ {
+  "id": 288,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Browser Settings"
+ },
+ {
+  "id": 289,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Memory Settings"
+ },
+ {
+  "id": 290,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Privacy Settings"
+ },
+ {
+  "id": 291,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Security Settings"
+ },
+ {
+  "id": 292,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Credential Vault"
+ },
+ {
+  "id": 293,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Integrations Settings"
+ },
+ {
+  "id": 294,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Notifications"
+ },
+ {
+  "id": 295,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Quiet Hours"
+ },
+ {
+  "id": 296,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Performance"
+ },
+ {
+  "id": 297,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Low-Resource Mode"
+ },
+ {
+  "id": 298,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Network and Cloud"
+ },
+ {
+  "id": 299,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Account"
+ },
+ {
+  "id": 300,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Multi-user Management"
+ },
+ {
+  "id": 301,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Workspace Settings"
+ },
+ {
+  "id": 302,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Backup Preferences"
+ },
+ {
+  "id": 303,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Recovery Preferences"
+ },
+ {
+  "id": 304,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Developer Settings"
+ },
+ {
+  "id": 305,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "API and SDK Settings"
+ },
+ {
+  "id": 306,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Experimental Features"
+ },
+ {
+  "id": 307,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "Updates"
+ },
+ {
+  "id": 308,
+  "group": "P",
+  "groupTitle": "Settings",
+  "batch": 12,
+  "name": "About ULTRON"
+ },
+ {
+  "id": 309,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Welcome Screen"
+ },
+ {
+  "id": 310,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Sign In"
+ },
+ {
+  "id": 311,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Sign Up"
+ },
+ {
+  "id": 312,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Account Recovery"
+ },
+ {
+  "id": 313,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "MFA Verification"
+ },
+ {
+  "id": 314,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Windows Hello"
+ },
+ {
+  "id": 315,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Device Pairing"
+ },
+ {
+  "id": 316,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "User Selection"
+ },
+ {
+  "id": 317,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Workspace Selection"
+ },
+ {
+  "id": 318,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Session Verification"
+ },
+ {
+  "id": 319,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Permission Request"
+ },
+ {
+  "id": 320,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "High-Risk Approval"
+ },
+ {
+  "id": 321,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "File Deletion Confirmation"
+ },
+ {
+  "id": 322,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Software Installation Approval"
+ },
+ {
+  "id": 323,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Administrator Command Approval"
+ },
+ {
+  "id": 324,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "External Message Approval"
+ },
+ {
+  "id": 325,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Private Data Upload Approval"
+ },
+ {
+  "id": 326,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Agent Installation Inspection"
+ },
+ {
+  "id": 327,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Provider Connection"
+ },
+ {
+  "id": 328,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Integration Authorization"
+ },
+ {
+  "id": 329,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Import Configuration"
+ },
+ {
+  "id": 330,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Export Data"
+ },
+ {
+  "id": 331,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Emergency Lockdown Confirmation"
+ },
+ {
+  "id": 332,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Error Dialog"
+ },
+ {
+  "id": 333,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Warning Dialog"
+ },
+ {
+  "id": 334,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Success Dialog"
+ },
+ {
+  "id": 335,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Connection Failure"
+ },
+ {
+  "id": 336,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Quota Exhausted"
+ },
+ {
+  "id": 337,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Cloud Unavailable"
+ },
+ {
+  "id": 338,
+  "group": "Q",
+  "groupTitle": "Authentication and Dialogs",
+  "batch": 13,
+  "name": "Recovery Confirmation"
+ }
+]
