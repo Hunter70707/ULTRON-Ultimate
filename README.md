@@ -6,7 +6,7 @@ The complete ULTRON interface from the Ultimate UI/UX Master Prompt: **338 full-
 in 17 groups (A–Q), one locked cinematic design system taken from the reference picture —
 same style, color, brightness and contrast on every screen.
 
-![ULTRON reference](docs/reference.jpg)
+![ULTRON Ultimate](docs/banner.jpg)
 
 ## What is inside
 
